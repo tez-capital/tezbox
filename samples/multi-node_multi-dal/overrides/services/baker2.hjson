@@ -17,7 +17,7 @@
     "/tezbox/context/data/node2",
     "baker2",
     "--votefile",
-    "/tezbox/context/protocols/PtSeouLo/vote-file.json",
+    "/tezbox/context/protocols/PtUSHuai/vote-file.json",
     "--dal-node",
     "http://127.0.0.1:10735"
   ]
