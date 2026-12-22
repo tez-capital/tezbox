@@ -1,4 +1,4 @@
-local TEZBOX_VERSION = "0.9.0"
+local TEZBOX_VERSION = "0.10.0"
 
 return {
 	VERSION = TEZBOX_VERSION,

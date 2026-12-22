@@ -22,9 +22,9 @@ local protocol_directories = fs.read_dir(protocol_directory, {
 }) --[=[@as string[]]=]
 
 -- remove all directories not in protocols
-for _, protocol_directory in ipairs(protocol_directories) do
-	if not table.includes(protocols, protocol_directory) then
-		fs.remove(path.combine(protocol_directory, protocol_directory), { recurse = true, content_only = false })
+for _, protocol in ipairs(protocol_directories) do
+	if not table.includes(protocols, protocol) then
+		fs.remove(path.combine(protocol_directory, protocol), { recurse = true, content_only = false })
 	end
 end
 

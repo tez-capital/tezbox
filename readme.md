@@ -1,4 +1,4 @@
-background20<p align="center"><img width="150" src="https://raw.githubusercontent.com/tez-capital/tezbox/main/assets/logo.svg" alt="TEZBOX logo"></p>
+<p align="center"><img width="150" src="https://raw.githubusercontent.com/tez-capital/tezbox/main/assets/logo.svg" alt="TEZBOX logo"></p>
 
 <h2 align="center" class="heading-element">TEZBOX - tezos sandbox by tez.capital</h2>
 
@@ -23,6 +23,17 @@ To use TezBox, you need to have OCI compatible container runtime installed on yo
 docker run -it -p 0.0.0.0:8732:8732 ghcr.io/tez-capital/tezbox:tezos-v26.0 U
 # or to run in the background
 docker run -d -p 0.0.0.0:8732:8732 ghcr.io/tez-capital/tezbox:tezos-v26.0 U
+```
+
+# Vienna B
+
+Vienna is a protocol proposal and there is no octez release with it yet. The image contains the development build of octez that [viennanet](https://teztnets.com/viennanet-about) runs. Only the variant B of the proposal is supported.
+
+```bash
+# to run chain with the V protocol
+docker run -it -p 0.0.0.0:8732:8732 ghcr.io/tez-capital/tezbox:tezos-v27.0-dev V
+# or to run in the background
+docker run -d -p 0.0.0.0:8732:8732 ghcr.io/tez-capital/tezbox:tezos-v27.0-dev V
 ```
 
 You can list available protocols with the following command:
@@ -94,13 +105,13 @@ By default tezbox comes with these accounts:
         pkh: tz1VSUr8wwNhLAzempoch5d6hLRiTh8Cjcjb
         pk: edpkvGfYw3LyB1UcCahKQk4rF2tvbMUk8GFiTuMjL75uGXrpvKXhjn
         sk: unencrypted:edsk3QoqBuvdamxouPhin7swCvkQNgq4jP5KZPbwWNnwdZpSpJiEbq
-        balance: 2000000
+        balance: 50000
     }
     bob: {
         pkh: tz1aSkwEot3L2kmUvcoxzjMomb9mvBNuzFK6
         pk: edpkurPsQ8eUApnLUJ9ZPDvu98E8VNj4KtJa1aZr16Cr5ow5VHKnz4
         sk: unencrypted:edsk3RFfvaFaxbHx8BMtEW1rKQcPtDML3LXjNqMNLCzC3wLC1bWbAt
-        balance: 2000000
+        balance: 50000
     }
 }
 ```
@@ -147,6 +158,30 @@ To build TezBox follow these steps:
    - `eli build/build.lua`
 4. build the image
    - `docker build --build-arg="PROTOCOLS=PtUSHuai" --build-arg="IMAGE_TAG=octez-v26.0" -t tezbox . -f  containers/tezos/Containerfile --no-cache`
+   - the build arguments of all published images, including the one with protocol V, are in [ci.yml](.github/workflows/ci.yml)
+
+### Testing
+
+[tests/e2e/l1.sh](tests/e2e/l1.sh) runs a container and checks transfers, delegation, a smart contract and a restart. CI runs it with every image. To run it locally, build the image as described above and run the test. It needs `bash` and `jq`:
+
+```bash
+./tests/e2e/l1.sh
+# or with a published image
+TEZBOX_IMAGE=ghcr.io/tez-capital/tezbox:tezos-v26.0 ./tests/e2e/l1.sh
+# or with another protocol the image contains
+TEZBOX_IMAGE=ghcr.io/tez-capital/tezbox:tezos-v27.0-dev TEZBOX_PROTOCOL=V ./tests/e2e/l1.sh
+```
+
+### Publishing
+
+[ci.yml](.github/workflows/ci.yml) builds the images from the pushed commit, tests them and publishes them:
+
+- a push to `main` publishes development images, e.g. `dev-tezos-v26.0`
+- a push of a git tag creates a release and publishes the real tags, e.g. `tezos-v26.0` and `latest`
+
+To release, set the new version in [version-info.lua](src/version-info.lua), push it to `main` and then push a git tag with the same version and a `v` prefix, e.g. `v0.10.0`. A new octez version needs a new tezbox version too.
+
+To rebuild the released images, e.g. with a newer ascend, run the workflow manually on the latest git tag.
 
 ### Future development
 

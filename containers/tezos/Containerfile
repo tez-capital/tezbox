@@ -2,7 +2,7 @@ ARG IMAGE_TAG=octez-v26.0
 
 FROM docker.io/tezos/tezos:${IMAGE_TAG}
 
-ARG PROTOCOLS=U
+ARG PROTOCOLS=PtUSHuai
 
 USER root
 
